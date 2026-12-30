@@ -1,0 +1,35 @@
+﻿id,original,translation,notes
+21981c,大航海時代,,window title
+03fba8_1,ドライブ&1,,menu; & underlines the next letter
+03fba8_2,ドライブ&2,,menu
+disk0,メインディスク,,disk
+disk1,海ディスク,,disk
+disk2,データディスク,,disk
+2192c2,設定(&C),,menu
+2192de,終了(&X),,menu
+03fc6c,ゲームを終了します,,question
+03fc94,確認,,title of the question
+03fc64,エラー,,title
+03fbe0,DirectDrawを初期化できません.\n起動に失敗しました.,,
+03fc34,内部エラーが発生しました.\n起動に失敗しました.,,
+21930a,設定,,title of the settings window
+219384,サウンド(&S),,settings
+2193b4,音質(&Q),,settings
+2193e0,低,,settings
+219444,高,,settings
+219468,※ゲームを終了すると有効になります,,settings
+2194ac,テンキーの割り当て,,settings
+219620,リセット(&R),,settings
+219650,※上のテンキーを選択して割り当てる\nキーを押してください,,settings
+2196cc,キャンセル,,settings
+added1,&Screen,,added by the toolkit; the first menu
+added2,Size x%d,,added by the toolkit
+added3,&Full screen,,"added by the toolkit; ""Alt+Enter"" is added after it"
+added4,Square pixels (8:5),,added by the toolkit; shape: every pixel square
+added5,Old monitor (4:3),,added by the toolkit; shape: as on a monitor of the time
+added6,Stretch to the window,,added by the toolkit
+added7,Whole multiples only,,"added by the toolkit; enlarge only by 1, 2, 3..."
+added8,Smooth edges,,added by the toolkit
+added9,Use a controller,,added by the toolkit
+added10,OK,,added by the toolkit; button
+added11,Cancel,,added by the toolkit; button

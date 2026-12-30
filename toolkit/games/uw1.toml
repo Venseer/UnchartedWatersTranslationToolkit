@@ -1,0 +1,74 @@
+title = "Uncharted Waters (Daikoukai Jidai)"
+exe = "Daikoukai1.exe"
+exe_sha256 = "b36a592d5555d61de506aec294ee57a8b5001d9981612f0ee7235e16c77028c1"
+disks = ["disk0.d88", "disk1.d88", "disk2.d88"]
+
+# Letters added to the font, 58 at most. Each replaces one half-width katakana.
+letters = "áàâãäåçéèêëíìîïñóòôõöúùûüßæœøÁÀÂÃÄÇÉÈÊÍÑÓÔÕÖÚÜ¿¡"
+
+# Texts of the game's window, by their place in the EXE (`wide`: UTF-16) or a disk's label.
+window = [
+    { at = 0x21981c, wide = true, note = "window title" },
+    { at = 0x3fba8, number = 1, note = "menu; & underlines the next letter" },
+    { at = 0x3fba8, number = 2, note = "menu" },
+    { disk = 0, note = "disk" },
+    { disk = 1, note = "disk" },
+    { disk = 2, note = "disk" },
+    { at = 0x2192c2, wide = true, note = "menu" },
+    { at = 0x2192de, wide = true, note = "menu" },
+    { at = 0x3fc6c, note = "question" },
+    { at = 0x3fc94, note = "title of the question" },
+    { at = 0x3fc64, note = "title" },
+    { at = 0x3fbe0, note = "" },
+    { at = 0x3fc34, note = "" },
+    { at = 0x21930a, wide = true, note = "title of the settings window" },
+    { at = 0x219384, wide = true, note = "settings" },
+    { at = 0x2193b4, wide = true, note = "settings" },
+    { at = 0x2193e0, wide = true, note = "settings" },
+    { at = 0x219444, wide = true, note = "settings" },
+    { at = 0x219468, wide = true, note = "settings" },
+    { at = 0x2194ac, wide = true, note = "settings" },
+    { at = 0x219620, wide = true, note = "settings" },
+    { at = 0x219650, wide = true, note = "settings" },
+    { at = 0x2196cc, wide = true, note = "settings" },
+]
+# Texts the toolkit adds to the window.
+added = [
+    ["&Screen", "added by the toolkit; the first menu"],
+    ["Size x%d", "added by the toolkit"],
+    ["&Full screen", "added by the toolkit; \"Alt+Enter\" is added after it"],
+    ["Square pixels (8:5)", "added by the toolkit; shape: every pixel square"],
+    ["Old monitor (4:3)", "added by the toolkit; shape: as on a monitor of the time"],
+    ["Stretch to the window", "added by the toolkit"],
+    ["Whole multiples only", "added by the toolkit; enlarge only by 1, 2, 3..."],
+    ["Smooth edges", "added by the toolkit"],
+    ["Use a controller", "added by the toolkit"],
+    ["OK", "added by the toolkit; button"],
+    ["Cancel", "added by the toolkit; button"],
+]
+
+# mode "exe": a DOS program. `records` = data-segment range holding fixed-length name
+# tables; strings outside it can be moved.
+# `even`: the intro prints two bytes at a time and looks for the end of a line only before
+# each pair, so the build pads lines of odd length with a space.
+[[file]]
+disk = 0
+name = "OPEN.EXE"
+mode = "exe"
+even = true
+
+[[file]]
+disk = 0
+name = "MAIN.EXE"
+mode = "exe"
+records = [0, 0x4400]
+
+[[file]]
+disk = 0
+name = "END.EXE"
+mode = "exe"
+
+[[file]]
+disk = 1
+name = "OPEN.EXE"
+mode = "exe"

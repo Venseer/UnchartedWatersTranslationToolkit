@@ -1,0 +1,7 @@
+work/
+# made from the game by "extract"; they hold its Japanese text
+toolkit/originals/
+toolkit/translations/
+toolkit/proxy/build/
+__pycache__/
+.pytest_cache/

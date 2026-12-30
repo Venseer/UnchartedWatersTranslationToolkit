@@ -1,0 +1,172 @@
+title = "Uncharted Waters II (Daikoukai Jidai II)"
+exe = "Daikoukai2.exe"
+exe_sha256 = "e99e6d3b49eca93f38672ff6cd064b95ceda06eb4338fa0617ad42e6f0c94ae9"
+disks = ["disk0.d88", "disk1.d88", "disk2.d88", "disk3.d88"]
+
+# Letters added to the font, 58 at most. Each replaces one half-width katakana. A few
+# original lines use those (cannon names), so they look odd until they are translated.
+letters = "áàâãäåçéèêëíìîïñóòôõöúùûüßæœøÁÀÂÃÄÇÉÈÊÍÑÓÔÕÖÚÜ¿¡"
+
+# modes: "exe" = DOS program (`records`: range of fixed-length name tables), "table" =
+# offset table + strings (`width` = bytes per offset), "records" = equal slots
+# (`stride` bytes each, optionally with `fields` = [position, size]),
+# "names" = data with zero-padded names. `entry` = position inside an LS11 archive.
+# `wrap` = columns per row and `rows` = rows in the text box, for translated lines.
+# Texts of the game's window, by their place in the EXE (`wide`: UTF-16) or a disk's label.
+window = [
+    { at = 0x3fa0e0, wide = true, replace = ["\u2161", "II"], note = "window title" },
+    { at = 0x3db1c, number = 1, note = "menu; & underlines the next letter" },
+    { at = 0x3db1c, number = 2, note = "menu" },
+    { disk = 0, note = "disk" },
+    { disk = 1, note = "disk" },
+    { disk = 2, note = "disk" },
+    { disk = 3, note = "disk" },
+    { at = 0x3f9b62, wide = true, note = "menu" },
+    { at = 0x3f9b7e, wide = true, note = "menu" },
+    { at = 0x3f9ba6, wide = true, note = "menu" },
+    { at = 0x3dbe0, note = "question" },
+    { at = 0x3dbf4, note = "question" },
+    { at = 0x3dc08, note = "title of the question" },
+    { at = 0x3dbd8, note = "title" },
+    { at = 0x3db54, note = "" },
+    { at = 0x3dba8, note = "" },
+    { at = 0x3f9bd2, wide = true, note = "title of the settings window" },
+    { at = 0x3f9c4c, wide = true, note = "settings" },
+    { at = 0x3f9c7c, wide = true, note = "settings" },
+    { at = 0x3f9ca8, wide = true, note = "settings" },
+    { at = 0x3f9d0c, wide = true, note = "settings" },
+    { at = 0x3f9d30, wide = true, note = "settings" },
+    { at = 0x3f9d70, wide = true, note = "settings" },
+    { at = 0x3f9ee4, wide = true, note = "settings" },
+    { at = 0x3f9f14, wide = true, note = "settings" },
+    { at = 0x3f9f90, wide = true, note = "settings" },
+]
+# Texts the toolkit adds to the window.
+added = [
+    ["&Screen", "added by the toolkit; the first menu"],
+    ["Size x%d", "added by the toolkit"],
+    ["&Full screen", "added by the toolkit; \"Alt+Enter\" is added after it"],
+    ["Square pixels (8:5)", "added by the toolkit; shape: every pixel square"],
+    ["Old monitor (4:3)", "added by the toolkit; shape: as on a monitor of the time"],
+    ["Stretch to the window", "added by the toolkit"],
+    ["Whole multiples only", "added by the toolkit; enlarge only by 1, 2, 3..."],
+    ["Smooth edges", "added by the toolkit"],
+    ["Use a controller", "added by the toolkit"],
+    ["OK", "added by the toolkit; button"],
+    ["Cancel", "added by the toolkit; button"],
+]
+
+[[file]]
+disk = 0
+name = "MAIN.EXE"
+mode = "exe"
+records = [0x1200, 0x8a60]
+
+[[file]]
+disk = 0
+name = "MESSAGE.DAT"
+mode = "table"
+width = 2
+
+[[file]]
+disk = 0
+name = "MENU.DAT"
+mode = "table"
+width = 2
+lists = true
+
+[[file]]
+disk = 0
+name = "ITEM.MES"
+mode = "records"
+stride = 145
+
+[[file]]
+disk = 0
+name = "DATA1.LZW"
+entry = 15
+mode = "names"
+
+# discoveries: name and description
+[[file]]
+disk = 2
+name = "DATA2.LZW"
+entry = 1
+mode = "records"
+stride = 177
+fields = [[0, 15], [16, 161]]
+
+[[file]]
+disk = 2
+name = "DATA2.LZW"
+entry = 9
+mode = "records"
+stride = 13
+
+[[file]]
+disk = 1
+name = "END.EXE"
+mode = "exe"
+
+[[file]]
+disk = 1
+name = "SNRMES.LZW"
+entry = 0
+mode = "table"
+width = 4
+wrap = 25
+rows = 5
+
+[[file]]
+disk = 1
+name = "SNRMES.LZW"
+entry = 1
+mode = "table"
+width = 4
+wrap = 25
+rows = 5
+
+[[file]]
+disk = 1
+name = "SNRMES.LZW"
+entry = 2
+mode = "table"
+width = 4
+wrap = 25
+rows = 5
+
+[[file]]
+disk = 1
+name = "SNRMES.LZW"
+entry = 3
+mode = "table"
+width = 4
+wrap = 25
+rows = 5
+
+[[file]]
+disk = 1
+name = "SNRMES.LZW"
+entry = 4
+mode = "table"
+width = 4
+wrap = 25
+rows = 5
+
+[[file]]
+disk = 1
+name = "SNRMES.LZW"
+entry = 5
+mode = "table"
+width = 4
+wrap = 25
+rows = 5
+
+[[file]]
+disk = 1
+name = "SNRMES.LZW"
+entry = 6
+mode = "table"
+width = 4
+wrap = 25
+rows = 5
